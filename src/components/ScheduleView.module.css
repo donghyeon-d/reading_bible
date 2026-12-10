@@ -1,0 +1,421 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.calendarCard {
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Centered month switcher inside calendar card: <  2027년 1월 ⌄  > */
+.monthNavHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.monthArrowBtn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--text-primary);
+  background: var(--bg-subtle);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.monthArrowBtn:hover:not(:disabled) {
+  background: var(--brand-yellow-soft);
+  color: var(--accent-warm);
+}
+
+.monthArrowBtn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.monthTitleBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 16.5px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.monthTitleBtn:hover {
+  background: var(--bg-subtle);
+}
+
+.monthTitleBtnOpen {
+  background: var(--brand-yellow-soft);
+  color: var(--accent-warm);
+}
+
+.monthPickerBox {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  margin-bottom: 12px;
+  border-radius: 14px;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+}
+
+.yearPickerRow {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.yearPickerBtn {
+  padding: 7px 4px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  transition: all 0.12s ease;
+}
+
+.yearPickerBtn:hover {
+  border-color: var(--brand-navy);
+  color: var(--text-primary);
+}
+
+.yearPickerBtnActive {
+  background: var(--brand-navy);
+  border-color: var(--brand-navy);
+  color: #ffffff;
+}
+
+.monthPickerGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+}
+
+.monthPickerCell {
+  padding: 9px 4px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  transition: all 0.12s ease;
+}
+
+.monthPickerCell:hover {
+  border-color: var(--brand-yellow);
+  color: var(--text-primary);
+}
+
+.monthPickerCellActive {
+  background: var(--brand-yellow);
+  border-color: var(--brand-yellow);
+  color: #ffffff;
+}
+
+.legendRow {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.legendDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.weekdayHeader {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.calendarGrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+}
+
+.calCell {
+  aspect-ratio: 1;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 12.5px;
+  font-weight: 700;
+  position: relative;
+  color: var(--text-primary);
+  background: var(--bg-subtle);
+  border: 1px solid transparent;
+  transition: all 0.12s ease;
+}
+
+.calCell:hover {
+  border-color: var(--brand-yellow);
+}
+
+.calCellBlank {
+  background: transparent;
+  pointer-events: none;
+}
+
+.calCellWeekend {
+  background: transparent;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.calCellDone {
+  background: var(--brand-yellow);
+  color: #ffffff;
+}
+
+.calCellPartial {
+  background: var(--brand-yellow-soft);
+  color: var(--accent-warm);
+  border-color: rgba(249, 188, 0, 0.45);
+}
+
+.calCellSelected {
+  box-shadow: 0 0 0 2px var(--brand-navy);
+}
+
+.calCellFocused {
+  box-shadow: 0 0 0 2px var(--brand-yellow-deep);
+}
+
+.calMiniDot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.7;
+}
+
+.filterRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.filterTabs {
+  display: inline-flex;
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-xs);
+}
+
+.filterTab {
+  padding: 5px 13px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.filterTabActive {
+  background: var(--brand-yellow);
+  color: #ffffff;
+}
+
+.countLabel {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.dayList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dayCard {
+  background: #ffffff;
+  border: 1.5px solid var(--border-subtle);
+  border-radius: 18px;
+  padding: 14px 15px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  scroll-margin-top: 84px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.dayCardSelected {
+  border-color: var(--brand-yellow);
+  box-shadow: 0 0 0 2px var(--brand-yellow-ring);
+}
+
+.dayCardFocused {
+  border-color: var(--brand-yellow);
+  background: #fffdf4;
+  box-shadow: 0 0 0 3px var(--brand-yellow-ring);
+}
+
+.dayCard:focus {
+  outline: none;
+}
+
+.dayCardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.dayDateBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.dayDateBtn:hover {
+  color: var(--accent-warm);
+}
+
+/* Orchid milestone pill matching "봉사모집" pill in ui_example_1 */
+.milestoneTag {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--brand-orchid);
+  color: #ffffff;
+}
+
+.dayDoneBadge {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--brand-yellow-soft);
+  color: var(--accent-warm);
+}
+
+.passageChips {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 7px;
+}
+
+.passageChip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 10px;
+  border-radius: 12px;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  text-align: left;
+  transition: all 0.12s ease;
+}
+
+.passageChip:hover {
+  border-color: var(--border-strong);
+}
+
+.passageChipDone {
+  background: var(--brand-yellow-soft);
+  border-color: rgba(249, 188, 0, 0.5);
+}
+
+.chipCheck {
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-strong);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: transparent;
+  background: #ffffff;
+}
+
+.chipCheckDone {
+  background: var(--brand-yellow);
+  border-color: var(--brand-yellow);
+  color: #ffffff;
+}
+
+.chipTextWrap {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.chipCol {
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.chipRef {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chipRefDone {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.emptyState {
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: 18px;
+  padding: 28px 16px;
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 13.5px;
+  font-weight: 600;
+  box-shadow: var(--shadow-xs);
+}

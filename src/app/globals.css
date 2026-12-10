@@ -1,0 +1,130 @@
+:root {
+  /* See-on (시온) Bright & Clean Palette */
+  --bg-canvas: #f8f9fa;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f3f4f6;
+  --bg-elevated: #fcfcfd;
+
+  --text-primary: #191c20;
+  --text-secondary: #5c636e;
+  --text-muted: #9298a3;
+
+  --border-subtle: #eceef1;
+  --border-strong: #d8dce3;
+
+  /* Brand Accent: See-on Golden Yellow */
+  --brand-yellow: #f9bc00;
+  --brand-yellow-deep: #e6a800;
+  --brand-yellow-soft: #fff8dc;
+  --brand-yellow-ring: rgba(249, 188, 0, 0.35);
+
+  /* Brand Secondary: Night Sky Navy (from 하루묵상/나눔 hero) */
+  --brand-navy: #0a1b3d;
+  --brand-navy-mid: #142c5c;
+  --brand-navy-soft: #eaf0fa;
+
+  /* Brand Secondary: Orchid Lavender (from 서대문/봉사모집 pill) */
+  --brand-orchid: #df82e6;
+  --brand-orchid-text: #a542ad;
+  --brand-orchid-soft: #fcf0fd;
+
+  /* Soft Lime / Mint accent (from 하루감사 card) */
+  --brand-lime-soft: #f5f9e9;
+
+  /* Primary semantic aliases */
+  --accent-primary: var(--brand-yellow);
+  --accent-primary-hover: var(--brand-yellow-deep);
+  --accent-primary-soft: var(--brand-yellow-soft);
+  --accent-primary-ring: var(--brand-yellow-ring);
+
+  --accent-warm: #d48900;
+  --accent-warm-soft: #fff6d6;
+  --accent-danger: #e24c4b;
+  --accent-danger-soft: #fdecec;
+
+  /* 4 Column Semantic Tokens (See-on harmonious bright palette) */
+  --col-1-accent: #c98600;
+  --col-1-soft: #fff6d6;
+
+  --col-2-accent: #244885;
+  --col-2-soft: #ebf1fb;
+
+  --col-3-accent: #287d56;
+  --col-3-soft: #eaf7f0;
+
+  --col-4-accent: #a84ab2;
+  --col-4-soft: #fbedfc;
+
+  /* Typography: 100% clean modern Korean sans-serif like See-on */
+  --font-sans: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont,
+    'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+
+  /* Layout & Radii */
+  --app-max-width: 480px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  /* See-on Soft Floating Card Elevation */
+  --shadow-xs: 0 1px 4px rgba(17, 24, 39, 0.04);
+  --shadow-sm: 0 3px 14px rgba(17, 24, 39, 0.06);
+  --shadow-md: 0 8px 28px rgba(17, 24, 39, 0.09);
+
+  /* Navigation bar height */
+  --nav-height: 64px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.5;
+  overscroll-behavior-y: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand-yellow-deep);
+  outline-offset: 2px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 520px) {
+  body {
+    background-color: #f0f2f5;
+  }
+}

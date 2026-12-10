@@ -1,0 +1,331 @@
+.shell {
+  min-height: 100dvh;
+  max-width: var(--app-max-width);
+  margin: 0 auto;
+  background-color: var(--bg-canvas);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+@media (min-width: 520px) {
+  .shell {
+    box-shadow: 0 0 40px rgba(15, 23, 42, 0.08);
+  }
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 25;
+  background: #ffffff;
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 12px 18px;
+}
+
+.headerRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.brandGroup {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.brandLogo {
+  display: inline-flex;
+  align-items: center;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  line-height: 1.2;
+  user-select: none;
+}
+
+/* Dropdown-like track selector pill matching "서대문 ⌄" in ui_example_1 */
+.trackPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: #ffffff;
+  border: 1px solid var(--border-strong);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.trackPill:hover {
+  border-color: var(--brand-yellow-deep);
+  background: var(--brand-yellow-soft);
+}
+
+.yearTag {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--brand-yellow-soft);
+  color: var(--accent-warm);
+  flex-shrink: 0;
+}
+
+/* Sub-page header style matching ui_example_2 / 4 / 5 */
+.pageHeaderRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.pageTitleGroup {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+.pageTitle {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+
+.pageSubtitle {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.previewBar {
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.previewLabel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.previewBadge {
+  font-weight: 700;
+  color: var(--accent-danger);
+}
+
+.previewPills {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 1px;
+}
+
+.previewPills::-webkit-scrollbar {
+  display: none;
+}
+
+.previewPill {
+  flex-shrink: 0;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  border: 1px solid transparent;
+  transition: all 0.15s ease;
+}
+
+.previewPill:hover {
+  background: var(--brand-yellow-soft);
+  color: var(--accent-warm);
+}
+
+.previewPillActive {
+  background: var(--brand-yellow);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.main {
+  flex: 1;
+  padding: 16px 16px calc(var(--nav-height) + 28px + env(safe-area-inset-bottom));
+  overflow-x: hidden;
+}
+
+.tabStage {
+  position: relative;
+  width: 100%;
+}
+
+.tabPane {
+  width: 100%;
+  will-change: transform, opacity;
+}
+
+.tabPaneExiting {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform, opacity;
+}
+
+.slideInRight {
+  animation: slideInFromRight 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.slideInLeft {
+  animation: slideInFromLeft 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.slideOutLeft {
+  animation: slideOutToLeft 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.slideOutRight {
+  animation: slideOutToRight 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes slideInFromRight {
+  from {
+    opacity: 0.25;
+    transform: translate3d(28%, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes slideInFromLeft {
+  from {
+    opacity: 0.25;
+    transform: translate3d(-28%, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes slideOutToLeft {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(-24%, 0, 0);
+  }
+}
+
+@keyframes slideOutToRight {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(24%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slideInRight,
+  .slideInLeft,
+  .slideOutLeft,
+  .slideOutRight {
+    animation: none;
+  }
+}
+
+/* Bottom nav matching all 5 See-on screenshots: pure white bar, gray inactive, yellow active */
+.nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: var(--app-max-width);
+  background: #ffffff;
+  border-top: 1px solid var(--border-subtle);
+  padding: 7px 6px calc(9px + env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  z-index: 30;
+}
+
+.navButton {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 3px 4px;
+  color: #8c919a;
+  font-size: 11px;
+  font-weight: 600;
+  transition: color 0.15s ease;
+}
+
+.navButton:hover {
+  color: var(--text-primary);
+}
+
+.navButtonActive {
+  color: var(--brand-yellow-deep);
+  font-weight: 700;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--nav-height) + 16px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 50;
+  background: var(--brand-navy);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 11px 18px;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-md);
+  white-space: nowrap;
+  max-width: calc(100vw - 32px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.loadingWrap {
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--text-muted);
+  font-size: 14px;
+}

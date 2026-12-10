@@ -1,0 +1,614 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Slim community reader count bar at top of Today tab */
+.communityStrip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--brand-yellow-soft);
+  border: 1px solid rgba(249, 188, 0, 0.32);
+}
+
+.communityLeft {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.communityIcon {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--brand-yellow);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.communityText {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.communityCount {
+  font-weight: 800;
+  color: var(--accent-warm);
+}
+
+.communityTag {
+  flex-shrink: 0;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  background: #ffffff;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+}
+
+/* Compact date navigation bar: <  2027.01.04 (월) [평일 읽기]  > */
+.dateNavBar {
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 10px 12px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.dateArrow {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.dateArrow:hover:not(:disabled) {
+  background: var(--brand-yellow-soft);
+  color: var(--accent-warm);
+}
+
+.dateArrow:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.dateCenter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.dateTitle {
+  font-size: 16.5px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+}
+
+.dayKindChip {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+}
+
+.dayKindWeekday {
+  background: var(--brand-yellow-soft);
+  color: var(--accent-warm);
+}
+
+.dayKindSaturday {
+  background: var(--brand-orchid-soft);
+  color: var(--brand-orchid-text);
+}
+
+.dayKindSunday {
+  background: var(--brand-navy-soft);
+  color: var(--brand-navy);
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 2px 0;
+}
+
+.sectionTitleGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+}
+
+.sectionCountBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: var(--radius-pill);
+  background: var(--brand-yellow);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+.sectionCountBadgeDone {
+  background: var(--brand-navy);
+  color: #ffe27a;
+}
+
+.sectionSubLink {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.sectionList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Single-line reading card: [체크] 제1칼럼 · 창조와 역사 : 창세기 1-2 [보기] */
+.readingRowCard {
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 13px 13px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  box-shadow: var(--shadow-xs);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.readingRowCardDone {
+  border-color: rgba(249, 188, 0, 0.55);
+  background: #fffdf5;
+}
+
+.checkBtn {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--border-strong);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: #ffffff;
+  color: transparent;
+  transition: all 0.15s ease;
+}
+
+.checkBtn:hover {
+  border-color: var(--brand-yellow-deep);
+}
+
+.checkBtnDone {
+  background: var(--brand-yellow);
+  border-color: var(--brand-yellow);
+  color: #ffffff;
+}
+
+.rowTextLine {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  letter-spacing: -0.03em;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rowColTitle {
+  font-weight: 700;
+}
+
+.rowColon {
+  margin: 0 4px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.rowPassage {
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.rowPassageDone {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.rowActionGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.viewLinkBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.viewLinkBtn:hover {
+  background: var(--brand-yellow-soft);
+  color: var(--accent-warm);
+}
+
+.inactiveToggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: var(--shadow-xs);
+}
+
+.inactiveToggle:hover {
+  color: var(--text-primary);
+}
+
+/* Full-width signature See-on Yellow CTA */
+.yellowCtaBtn {
+  width: 100%;
+  height: 50px;
+  border-radius: 14px;
+  background: linear-gradient(90deg, #f7b800 0%, #fcc922 100%);
+  color: #ffffff;
+  font-size: 15.5px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  box-shadow: 0 4px 14px rgba(249, 188, 0, 0.28);
+  transition: filter 0.15s ease, transform 0.12s ease;
+}
+
+.yellowCtaBtn:hover {
+  filter: brightness(0.97);
+}
+
+.yellowCtaBtn:active {
+  transform: scale(0.99);
+}
+
+.providerCaption {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 0 8px 4px;
+}
+
+/* Compact weekend info card */
+.weekendNoteCard {
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 15px 16px;
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.weekendNoteTitle {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.weekendNoteDesc {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* Yellow Gradient Banner matching "시온 공지사항" in ui_example_1.jpg */
+.promoBanner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 17px 18px;
+  border-radius: 16px;
+  background: linear-gradient(125deg, #f6b700 0%, #ffd54d 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 16px rgba(246, 183, 0, 0.24);
+  transition: filter 0.15s ease;
+}
+
+.promoBanner:hover {
+  filter: brightness(0.98);
+}
+
+.promoTitle {
+  font-size: 15.5px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.promoDesc {
+  font-size: 12.5px;
+  font-weight: 600;
+  opacity: 0.94;
+  margin-top: 2px;
+}
+
+.promoIconWrap {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.24);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+/* Week summary strip (5 weekday tiles) */
+.weekStripCard {
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 14px 12px;
+  box-shadow: var(--shadow-xs);
+}
+
+.weekStrip {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+
+.weekDayCell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 4px;
+  border-radius: 12px;
+  transition: background-color 0.15s ease;
+}
+
+.weekDayCell:hover {
+  background: var(--bg-subtle);
+}
+
+.weekDayCellFocused {
+  background: var(--brand-yellow-soft);
+  box-shadow: inset 0 0 0 1.5px var(--brand-yellow);
+}
+
+.weekDayLabel {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.weekDayDot {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 800;
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+}
+
+.weekDayDotDone {
+  background: var(--brand-yellow);
+  color: #ffffff;
+}
+
+.weekDayDotPartial {
+  background: var(--brand-yellow-soft);
+  color: var(--accent-warm);
+  border: 1.5px solid var(--brand-yellow);
+}
+
+.catchupGroup {
+  background: #ffffff;
+  border: 1.5px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  scroll-margin-top: 84px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.catchupGroupFocused {
+  border-color: var(--brand-yellow);
+  background: #fffdf4;
+  box-shadow: 0 0 0 3px var(--brand-yellow-ring);
+}
+
+.catchupGroup:focus {
+  outline: none;
+}
+
+.catchupGroupHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13.5px;
+  font-weight: 800;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.catchupJumpBtn {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent-warm);
+}
+
+.catchupRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.catchupLeft {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  flex: 1;
+}
+
+.colBadge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  flex-shrink: 0;
+}
+
+.catchupPassage {
+  font-size: 13.5px;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.catchupLinks {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.emptyCelebrate {
+  background: var(--brand-lime-soft);
+  border: 1px solid #e2eec2;
+  border-radius: 16px;
+  padding: 22px 18px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.emptyCelebrateTitle {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.emptyCelebrateDesc {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.churchLinksCard {
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 15px 16px;
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.churchLinksTitle {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.churchLinkItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 2px;
+  border-top: 1px solid var(--border-subtle);
+  transition: opacity 0.15s ease;
+}
+
+.churchLinkItem:first-of-type {
+  border-top: none;
+}
+
+.churchLinkItem:hover {
+  opacity: 0.78;
+}
+
+.churchLinkLabel {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.churchLinkDesc {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
