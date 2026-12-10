@@ -5,69 +5,72 @@
   background: rgba(10, 27, 61, 0.5);
   backdrop-filter: blur(4px);
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: center;
-  padding: 12px;
-}
-
-@media (min-width: 520px) {
-  .overlay {
-    align-items: center;
-  }
+  padding: 14px;
 }
 
 .sheet {
   width: 100%;
-  max-width: 450px;
-  max-height: 88dvh;
-  overflow-y: auto;
+  max-width: 440px;
+  max-height: 90dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
   background: #ffffff;
-  border-radius: 24px;
-  padding: 26px 20px 20px;
+  border-radius: 22px;
   box-shadow: var(--shadow-md);
+}
+
+.sheetHeader {
+  flex-shrink: 0;
+  padding: 20px 18px 12px;
 }
 
 .kickerPill {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 700;
-  padding: 4px 10px;
+  padding: 3px 9px;
   border-radius: var(--radius-pill);
   background: var(--brand-yellow-soft);
   color: var(--accent-warm);
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .title {
-  margin: 0 0 8px;
-  font-size: 21px;
+  margin: 0 0 5px;
+  font-size: 18.5px;
   font-weight: 800;
-  line-height: 1.35;
+  line-height: 1.3;
   letter-spacing: -0.03em;
   color: var(--text-primary);
 }
 
 .desc {
-  margin: 0 0 18px;
-  font-size: 13.5px;
+  margin: 0;
+  font-size: 12.5px;
   color: var(--text-secondary);
-  line-height: 1.55;
+  line-height: 1.45;
 }
 
 .trackList {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 2px 18px 10px;
   display: flex;
   flex-direction: column;
-  gap: 9px;
-  margin-bottom: 18px;
+  gap: 8px;
 }
 
 .trackCard {
   width: 100%;
   text-align: left;
-  padding: 14px 15px;
-  border-radius: var(--radius-md);
+  padding: 11px 13px;
+  border-radius: 14px;
   border: 1.5px solid var(--border-subtle);
   background: #ffffff;
   box-shadow: var(--shadow-xs);
@@ -88,44 +91,59 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 4px;
+  margin-bottom: 3px;
 }
 
 .trackName {
-  font-size: 14.5px;
+  font-size: 14px;
   font-weight: 700;
   color: var(--text-primary);
 }
 
 .trackBadge {
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 700;
-  padding: 2px 9px;
+  padding: 2px 8px;
   border-radius: var(--radius-pill);
   background: var(--brand-yellow);
   color: #ffffff;
+  flex-shrink: 0;
 }
 
 .trackDesc {
-  font-size: 12.5px;
+  font-size: 12px;
   color: var(--text-secondary);
-  line-height: 1.45;
+  line-height: 1.42;
+}
+
+.tapAgainHint {
+  margin-top: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent-warm);
+}
+
+.sheetFooter {
+  flex-shrink: 0;
+  padding: 11px 18px 16px;
+  background: #ffffff;
+  border-top: 1px solid var(--border-subtle);
 }
 
 .footerNote {
-  font-size: 12px;
+  font-size: 11.5px;
   color: var(--text-muted);
-  margin: 0 0 14px;
+  margin: 0 0 9px;
   text-align: center;
 }
 
 .startBtn {
   width: 100%;
-  height: 50px;
+  height: 48px;
   border-radius: 14px;
   background: var(--brand-yellow);
   color: #ffffff;
-  font-size: 15.5px;
+  font-size: 15px;
   font-weight: 800;
   letter-spacing: -0.01em;
   box-shadow: 0 4px 12px rgba(249, 188, 0, 0.28);
