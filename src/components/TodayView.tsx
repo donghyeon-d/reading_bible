@@ -244,18 +244,26 @@ export function TodayView() {
     return (
       <article
         key={colKey}
+        role="button"
+        tabIndex={0}
+        aria-pressed={isDone}
+        aria-label={`제${meta.number}칼럼 ${fullPassageText} 읽기 ${isDone ? '완료 해제' : '완료'}`}
         className={`${styles.readingRowCard} ${isDone ? styles.readingRowCardDone : ''}`}
         style={isInactive ? { opacity: 0.85 } : undefined}
+        onClick={() => toggleCheck(planDay.date, colKey)}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggleCheck(planDay.date, colKey);
+          }
+        }}
       >
-        <button
-          type="button"
+        <span
           className={`${styles.checkBtn} ${isDone ? styles.checkBtnDone : ''}`}
-          onClick={() => toggleCheck(planDay.date, colKey)}
-          aria-label={`제${meta.number}칼럼 ${fullPassageText} 읽기 ${isDone ? '완료 해제' : '완료'}`}
-          aria-pressed={isDone}
+          aria-hidden="true"
         >
           <Check size={14} strokeWidth={3} />
-        </button>
+        </span>
 
         <div
           className={styles.rowTextLine}
@@ -270,7 +278,7 @@ export function TodayView() {
           </span>
         </div>
 
-        <div className={styles.rowActionGroup}>
+        <div className={styles.rowActionGroup} onClick={(e) => e.stopPropagation()}>
           {segments.length === 1 ? (
             <a
               href={buildExternalBibleUrl(segments[0], activeBibleProvider)}

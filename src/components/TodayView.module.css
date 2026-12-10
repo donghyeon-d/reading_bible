@@ -195,12 +195,26 @@
   align-items: center;
   gap: 9px;
   box-shadow: var(--shadow-xs);
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.1s ease;
+}
+
+.readingRowCard:hover {
+  border-color: var(--border-strong);
+}
+
+.readingRowCard:active {
+  transform: scale(0.992);
 }
 
 .readingRowCardDone {
   border-color: rgba(249, 188, 0, 0.55);
   background: #fffdf5;
+}
+
+.readingRowCardDone:hover {
+  border-color: var(--brand-yellow);
 }
 
 .checkBtn {
