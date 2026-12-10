@@ -97,10 +97,10 @@ export function buildExternalBibleUrl(
   const book = BIBLE_BOOK_BY_ABBREV[segment.bookAbbrev];
 
   let bookCode = segment.bookAbbrev;
-  if (provider.bookCodeMapKey === 'bskorea') {
-    bookCode = book?.bskoreaCode ?? 'gen';
-  } else if (provider.bookCodeMapKey === 'youversion') {
+  if (provider.bookCodeMapKey === 'usfm' || provider.bookCodeMapKey === 'youversion') {
     bookCode = book?.usfmCode ?? 'GEN';
+  } else if (provider.bookCodeMapKey === 'bskorea') {
+    bookCode = book?.bskoreaCode ?? 'gen';
   } else if (provider.bookCodeMapKey === 'naver_query') {
     bookCode = encodeURIComponent(segment.bookFullName);
   }

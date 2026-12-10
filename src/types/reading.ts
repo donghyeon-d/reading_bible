@@ -69,7 +69,7 @@ export interface ParsedPassageSegment {
   fullLabel: string;
 }
 
-export type BookCodeMapKey = 'bskorea' | 'youversion' | 'naver_query';
+export type BookCodeMapKey = 'usfm' | 'bskorea' | 'youversion' | 'naver_query';
 
 export interface BibleLinkProviderConfig {
   id: string;
@@ -85,7 +85,7 @@ export interface BibleLinkProviderConfig {
 
 export interface ChurchExternalLink {
   id: string;
-  category: 'daily_meditation' | 'guide' | 'community' | 'audio';
+  category: 'daily_meditation' | 'guide' | 'community' | 'audio' | 'inquiry';
   label: string;
   description: string;
   url: string;

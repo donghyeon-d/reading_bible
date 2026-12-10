@@ -1,5 +1,5 @@
 :root {
-  /* See-on (시온) Bright & Clean Palette */
+  /* Bright & Clean Palette */
   --bg-canvas: #f8f9fa;
   --bg-surface: #ffffff;
   --bg-subtle: #f3f4f6;
@@ -12,7 +12,7 @@
   --border-subtle: #eceef1;
   --border-strong: #d8dce3;
 
-  /* Brand Accent: See-on Golden Yellow */
+  /* Brand Accent: Golden Yellow */
   --brand-yellow: #f9bc00;
   --brand-yellow-deep: #e6a800;
   --brand-yellow-soft: #fff8dc;
@@ -42,7 +42,7 @@
   --accent-danger: #e24c4b;
   --accent-danger-soft: #fdecec;
 
-  /* 4 Column Semantic Tokens (See-on harmonious bright palette) */
+  /* 4 Column Semantic Tokens */
   --col-1-accent: #c98600;
   --col-1-soft: #fff6d6;
 
@@ -55,7 +55,7 @@
   --col-4-accent: #a84ab2;
   --col-4-soft: #fbedfc;
 
-  /* Typography: 100% clean modern Korean sans-serif like See-on */
+  /* Typography: modern Korean sans-serif */
   --font-sans: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont,
     'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
 
@@ -66,7 +66,7 @@
   --radius-lg: 22px;
   --radius-pill: 999px;
 
-  /* See-on Soft Floating Card Elevation */
+  /* Soft Floating Card Elevation */
   --shadow-xs: 0 1px 4px rgba(17, 24, 39, 0.04);
   --shadow-sm: 0 3px 14px rgba(17, 24, 39, 0.06);
   --shadow-md: 0 8px 28px rgba(17, 24, 39, 0.09);

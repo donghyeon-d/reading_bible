@@ -21,13 +21,12 @@ export const DEFAULT_EXTERNAL_LINKS_CONFIG: ExternalLinksConfig = {
   bibleProviders: [
     {
       id: 'bskorea_gae',
-      name: '대한성서공회 (개역개정)',
+      name: '대한성서공회 성경플랫폼 (개역개정)',
       shortName: '대한성서공회',
-      description: '개역개정판 공식 웹 성경 페이지로 해당 장을 바로 엽니다.',
+      description: '대한성서공회 성경플랫폼(개역개정 NKRV)으로 해당 장을 바로 엽니다.',
       translationLabel: '개역개정',
-      urlTemplate:
-        'https://www.bskorea.or.kr/bible/korbibReadpage.php?version=GAE&book={bookCode}&chap={chapter}',
-      bookCodeMapKey: 'bskorea',
+      urlTemplate: 'https://bible.bskorea.or.kr/bible/NKRV/{bookCode}.{chapter}',
+      bookCodeMapKey: 'usfm',
       isDefault: true,
       enabled: true,
     },
@@ -69,6 +68,15 @@ export const DEFAULT_EXTERNAL_LINKS_CONFIG: ExternalLinksConfig = {
       description: '읽기표 취지 및 공식 PDF 다운로드 (Notion)',
       url: 'https://general-blanket-3c4.notion.site/2027-43003006386b80b8ad14ea2d3cc54b6d',
       badge: '안내',
+      enabled: true,
+    },
+    {
+      id: 'sigwang_kakao_inquiry',
+      category: 'inquiry',
+      label: '문의하기',
+      description: '카카오톡 채널 채팅으로 문의하기',
+      url: 'http://pf.kakao.com/_ARxjxhX/chat',
+      badge: '문의',
       enabled: true,
     },
   ],

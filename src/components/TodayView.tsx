@@ -505,7 +505,7 @@ export function TodayView() {
           <section className={styles.churchLinksCard}>
             <div className={styles.churchLinksTitle}>교회 함께 읽기 링크</div>
             {linksConfig.churchLinks
-              .filter((l) => l.enabled)
+              .filter((l) => l.enabled && l.category !== 'inquiry')
               .map((link) => (
                 <a
                   key={link.id}

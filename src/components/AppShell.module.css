@@ -262,7 +262,7 @@
   }
 }
 
-/* Bottom nav matching all 5 See-on screenshots: pure white bar, gray inactive, yellow active */
+/* Bottom nav: pure white bar, gray inactive, yellow active */
 .nav {
   position: fixed;
   bottom: 0;

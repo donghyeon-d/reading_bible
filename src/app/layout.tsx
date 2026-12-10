@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { PwaRegister } from '@/components/PwaRegister';
+import { PwaInstallProvider } from '@/context/PwaInstallContext';
 import { ReadingAppProvider } from '@/context/ReadingAppContext';
 import './globals.css';
 
@@ -42,7 +43,9 @@ export default function RootLayout({
     <html lang="ko" suppressHydrationWarning>
       <body>
         <PwaRegister />
-        <ReadingAppProvider>{children}</ReadingAppProvider>
+        <PwaInstallProvider>
+          <ReadingAppProvider>{children}</ReadingAppProvider>
+        </PwaInstallProvider>
       </body>
     </html>
   );

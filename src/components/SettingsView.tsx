@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import {
   BarChart3,
   Bell,
@@ -10,15 +10,19 @@ import {
   ChevronRight,
   Cloud,
   Compass,
+  Copy,
   Database,
   Download,
   ExternalLink,
   LogOut,
+  MessageCircle,
   RotateCcw,
+  Smartphone,
   Sparkles,
   Upload,
   UserCog,
 } from 'lucide-react';
+import { usePwaInstall } from '@/context/PwaInstallContext';
 import { useReadingApp } from '@/context/ReadingAppContext';
 import { buildExternalBibleUrl, parseReadingEntry } from '@/lib/bible/parser';
 import { ALL_COLUMN_KEYS, COLUMNS_META, TRACKS_META, getTrackMeta } from '@/lib/bible/plan';
@@ -35,7 +39,8 @@ export type MySubPageKey =
   | 'track'
   | 'bible_links'
   | 'church_links'
-  | 'data';
+  | 'data'
+  | 'install_app';
 
 const SUBPAGE_TITLES: Record<Exclude<MySubPageKey, null>, string> = {
   account: '계정 관리',
@@ -43,8 +48,9 @@ const SUBPAGE_TITLES: Record<Exclude<MySubPageKey, null>, string> = {
   stats: '내 기록',
   track: '읽기 코스 선택',
   bible_links: '외부 성경 링크 설정',
-  church_links: '시온 이용 · 교회 링크',
+  church_links: '교회 링크',
   data: '데이터 관리',
+  install_app: '홈 화면에 추가',
 };
 
 interface SettingsViewProps {
@@ -65,8 +71,35 @@ export function SettingsView({ activeSubPage, onSelectSubPage }: SettingsViewPro
     showToast,
   } = useReadingApp();
 
+  const pwaInstall = usePwaInstall();
+  const [guidePlatformTab, setGuidePlatformTab] = useState<'ios' | 'android'>('ios');
+
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const currentTrack = getTrackMeta(preferences.trackId);
+  const inquiryLink = linksConfig.churchLinks.find(
+    (l) => l.enabled && l.category === 'inquiry'
+  );
+
+  async function handleNativeInstallClick() {
+    const outcome = await pwaInstall.promptInstall();
+    if (outcome === 'accepted') {
+      showToast('홈 화면에 앱을 추가하고 있습니다.');
+    } else if (outcome === 'dismissed') {
+      showToast('설치가 취소되었습니다. 언제든 다시 추가할 수 있어요.');
+    } else {
+      showToast('브라우저 메뉴에서 "홈 화면에 추가"를 이용해 주세요.');
+    }
+  }
+
+  async function handleCopyAppUrl() {
+    try {
+      const originUrl = typeof window !== 'undefined' ? window.location.origin : '';
+      await navigator.clipboard.writeText(originUrl);
+      showToast('앱 주소를 복사했습니다. 브라우저에 붙여넣어 열어주세요.');
+    } catch {
+      showToast('주소 복사에 실패했습니다.');
+    }
+  }
 
   async function handleTrackSelect(trackId: ReadingTrackId) {
     await updatePreferences({ trackId, onboardingDone: true });
@@ -301,12 +334,12 @@ export function SettingsView({ activeSubPage, onSelectSubPage }: SettingsViewPro
           </section>
         )}
 
-        {/* 6. 시온 이용 · 교회 링크 */}
+        {/* 6. 교회 링크 */}
         {activeSubPage === 'church_links' && (
           <section className={styles.sectionCard}>
             <div className={styles.menuList}>
               {linksConfig.churchLinks
-                .filter((l) => l.enabled)
+                .filter((l) => l.enabled && l.category !== 'inquiry')
                 .map((link) => (
                   <a
                     key={link.id}
@@ -331,6 +364,262 @@ export function SettingsView({ activeSubPage, onSelectSubPage }: SettingsViewPro
                 ))}
             </div>
           </section>
+        )}
+
+        {/* 8. 홈 화면에 추가 (플랫폼별 자동 분기) */}
+        {activeSubPage === 'install_app' && (
+          <>
+            <section className={styles.installHeroCard}>
+              <span className={styles.installPlatformBadge}>{pwaInstall.platformLabel}</span>
+
+              {pwaInstall.platformKind === 'installed' && (
+                <>
+                  <h3 className={styles.installTitle}>이미 홈 화면에 추가되어 있습니다</h3>
+                  <p className={styles.installDesc}>
+                    지금 앱(홈 화면 바로가기) 모드로 실행 중입니다. 매일 홈 화면 아이콘을 눌러
+                    빠르게 말씀을 읽어보세요.
+                  </p>
+                </>
+              )}
+
+              {pwaInstall.platformKind === 'prompt_ready' && (
+                <>
+                  <h3 className={styles.installTitle}>원터치로 홈 화면에 추가할 수 있어요</h3>
+                  <p className={styles.installDesc}>
+                    아래 버튼을 누르면 앱 아이콘이 홈 화면에 바로 생성되어 일반 앱처럼 빠르게
+                    열어볼 수 있습니다.
+                  </p>
+                  <button
+                    type="button"
+                    className={styles.installCtaBtn}
+                    onClick={handleNativeInstallClick}
+                  >
+                    <Smartphone size={18} />
+                    <span>지금 홈 화면에 추가하기</span>
+                  </button>
+                </>
+              )}
+
+              {pwaInstall.platformKind === 'in_app_ios' && (
+                <>
+                  <h3 className={styles.installTitle}>Safari에서 열면 홈 화면에 추가할 수 있어요</h3>
+                  <p className={styles.installDesc}>
+                    카카오톡·인스타그램 등의 인앱 브라우저에서는 홈 화면 추가가 제한됩니다. 아래
+                    순서대로 Safari로 열어 추가해 주세요.
+                  </p>
+                  <ol className={styles.stepList}>
+                    <li className={styles.stepItem}>
+                      <span className={styles.stepNum}>1</span>
+                      <span>
+                        화면 하단(또는 우측 상단) 메뉴(<strong>⋯</strong> / 공유)에서{' '}
+                        <strong>“Safari로 열기”</strong>를 눌러주세요.
+                      </span>
+                    </li>
+                    <li className={styles.stepItem}>
+                      <span className={styles.stepNum}>2</span>
+                      <span>
+                        Safari 하단 가운데 <strong>공유 버튼(□↑)</strong>을 눌러주세요.
+                      </span>
+                    </li>
+                    <li className={styles.stepItem}>
+                      <span className={styles.stepNum}>3</span>
+                      <span>
+                        메뉴를 올려 <strong>“홈 화면에 추가”</strong> → 우측 상단{' '}
+                        <strong>“추가”</strong>를 누르면 완료!
+                      </span>
+                    </li>
+                  </ol>
+                  <button type="button" className={styles.copyUrlBtn} onClick={handleCopyAppUrl}>
+                    <Copy size={15} />
+                    <span>현재 주소 복사해서 Safari에 열기</span>
+                  </button>
+                </>
+              )}
+
+              {pwaInstall.platformKind === 'in_app_android' && (
+                <>
+                  <h3 className={styles.installTitle}>
+                    Chrome에서 열면 홈 화면에 추가할 수 있어요
+                  </h3>
+                  <p className={styles.installDesc}>
+                    카카오톡 등 인앱 브라우저에서는 앱 설치 버튼이 보이지 않습니다. 기본 브라우저로
+                    열어 추가해 주세요.
+                  </p>
+                  <ol className={styles.stepList}>
+                    <li className={styles.stepItem}>
+                      <span className={styles.stepNum}>1</span>
+                      <span>
+                        우측 상단 <strong>메뉴(⋮)</strong> →{' '}
+                        <strong>“다른 브라우저로 열기”</strong>(Chrome / 삼성 인터넷)를 눌러주세요.
+                      </span>
+                    </li>
+                    <li className={styles.stepItem}>
+                      <span className={styles.stepNum}>2</span>
+                      <span>
+                        다시 <strong>마이 → 홈 화면에 추가</strong>로 들어와 바로 설치하거나,
+                        브라우저 메뉴에서 <strong>“홈 화면에 추가”</strong>를 눌러주세요.
+                      </span>
+                    </li>
+                  </ol>
+                  <button type="button" className={styles.copyUrlBtn} onClick={handleCopyAppUrl}>
+                    <Copy size={15} />
+                    <span>현재 주소 복사하기</span>
+                  </button>
+                </>
+              )}
+
+              {pwaInstall.platformKind === 'ios_safari' && (
+                <>
+                  <h3 className={styles.installTitle}>iPhone Safari 홈 화면 추가 방법</h3>
+                  <p className={styles.installDesc}>
+                    아이폰은 Safari의 공유 메뉴를 통해 홈 화면에 앱 아이콘을 추가할 수 있습니다.
+                  </p>
+                  <ol className={styles.stepList}>
+                    <li className={styles.stepItem}>
+                      <span className={styles.stepNum}>1</span>
+                      <span>
+                        Safari 화면 하단 가운데 <strong>공유 버튼(□↑)</strong>을 눌러주세요.
+                      </span>
+                    </li>
+                    <li className={styles.stepItem}>
+                      <span className={styles.stepNum}>2</span>
+                      <span>
+                        목록을 아래로 내려 <strong>“홈 화면에 추가”</strong>를 선택해 주세요.
+                      </span>
+                    </li>
+                    <li className={styles.stepItem}>
+                      <span className={styles.stepNum}>3</span>
+                      <span>
+                        우측 상단 <strong>“추가”</strong>를 누르면 홈 화면에 아이콘이 생깁니다.
+                      </span>
+                    </li>
+                  </ol>
+                </>
+              )}
+
+              {pwaInstall.platformKind === 'ios_other' && (
+                <>
+                  <h3 className={styles.installTitle}>iPhone 브라우저 홈 화면 추가 방법</h3>
+                  <p className={styles.installDesc}>
+                    iPhone Chrome에서는 주소창 공유 버튼으로 추가할 수 있고, 메뉴가 보이지 않으면
+                    Safari로 열어 추가해 주세요.
+                  </p>
+                  <ol className={styles.stepList}>
+                    <li className={styles.stepItem}>
+                      <span className={styles.stepNum}>1</span>
+                      <span>
+                        주소창 우측의 <strong>공유 버튼(□↑)</strong>을 눌러주세요.
+                      </span>
+                    </li>
+                    <li className={styles.stepItem}>
+                      <span className={styles.stepNum}>2</span>
+                      <span>
+                        <strong>“홈 화면에 추가”</strong> → <strong>“추가”</strong>를 눌러주세요.
+                      </span>
+                    </li>
+                  </ol>
+                  <button type="button" className={styles.copyUrlBtn} onClick={handleCopyAppUrl}>
+                    <Copy size={15} />
+                    <span>Safari에서 열 수 있게 주소 복사하기</span>
+                  </button>
+                </>
+              )}
+
+              {pwaInstall.platformKind === 'android_manual' && (
+                <>
+                  <h3 className={styles.installTitle}>Android 홈 화면 추가 방법</h3>
+                  <p className={styles.installDesc}>
+                    Chrome 또는 삼성 인터넷 브라우저 메뉴에서 앱처럼 홈 화면에 추가할 수 있습니다.
+                  </p>
+                  <ol className={styles.stepList}>
+                    <li className={styles.stepItem}>
+                      <span className={styles.stepNum}>1</span>
+                      <span>
+                        브라우저 우측 상단(또는 하단)의 <strong>메뉴(⋮ / ≡)</strong> 버튼을
+                        눌러주세요.
+                      </span>
+                    </li>
+                    <li className={styles.stepItem}>
+                      <span className={styles.stepNum}>2</span>
+                      <span>
+                        <strong>“앱 설치”</strong> 또는 <strong>“홈 화면에 추가”</strong>를 선택해
+                        주세요.
+                      </span>
+                    </li>
+                    <li className={styles.stepItem}>
+                      <span className={styles.stepNum}>3</span>
+                      <span>
+                        확인 창에서 <strong>“설치 / 추가”</strong>를 누르면 완료됩니다.
+                      </span>
+                    </li>
+                  </ol>
+                </>
+              )}
+
+              {pwaInstall.platformKind === 'desktop_manual' && (
+                <>
+                  <h3 className={styles.installTitle}>스마트폰 홈 화면에 추가해 보세요</h3>
+                  <p className={styles.installDesc}>
+                    PC에서는 주소창 우측 설치 아이콘(Chrome/Edge)으로 앱을 설치하거나, 스마트폰으로
+                    아래 주소를 열어 홈 화면에 추가할 수 있습니다.
+                  </p>
+                  <button type="button" className={styles.copyUrlBtn} onClick={handleCopyAppUrl}>
+                    <Copy size={15} />
+                    <span>앱 주소 복사하기</span>
+                  </button>
+                </>
+              )}
+            </section>
+
+            {/* 다른 기기 설치 가이드 참고 섹션 */}
+            <section className={styles.sectionCard}>
+              <h3 className={styles.sectionTitle}>기기별 설치 방법 한눈에 보기</h3>
+              <div className={styles.guideTabs}>
+                <button
+                  type="button"
+                  className={`${styles.guideTabBtn} ${
+                    guidePlatformTab === 'ios' ? styles.guideTabBtnActive : ''
+                  }`}
+                  onClick={() => setGuidePlatformTab('ios')}
+                >
+                  iPhone (Safari)
+                </button>
+                <button
+                  type="button"
+                  className={`${styles.guideTabBtn} ${
+                    guidePlatformTab === 'android' ? styles.guideTabBtnActive : ''
+                  }`}
+                  onClick={() => setGuidePlatformTab('android')}
+                >
+                  Android (Chrome)
+                </button>
+              </div>
+
+              {guidePlatformTab === 'ios' ? (
+                <ol className={styles.stepList}>
+                  <li className={styles.stepItem}>
+                    <span className={styles.stepNum}>1</span>
+                    <span>Safari에서 접속 후 하단 공유(□↑) 버튼 터치</span>
+                  </li>
+                  <li className={styles.stepItem}>
+                    <span className={styles.stepNum}>2</span>
+                    <span>“홈 화면에 추가” 선택 후 우측 상단 “추가” 터치</span>
+                  </li>
+                </ol>
+              ) : (
+                <ol className={styles.stepList}>
+                  <li className={styles.stepItem}>
+                    <span className={styles.stepNum}>1</span>
+                    <span>Chrome에서 접속 후 우측 상단 메뉴(⋮) 터치</span>
+                  </li>
+                  <li className={styles.stepItem}>
+                    <span className={styles.stepNum}>2</span>
+                    <span>“앱 설치” 또는 “홈 화면에 추가” 선택 후 설치</span>
+                  </li>
+                </ol>
+              )}
+            </section>
+          </>
         )}
 
         {/* 7. 데이터 관리 */}
@@ -521,10 +810,31 @@ export function SettingsView({ activeSubPage, onSelectSubPage }: SettingsViewPro
         </div>
       </section>
 
-      {/* 시온 이용 · 계정 */}
+      {/* 이용 안내 · 계정 */}
       <section className={styles.sectionCard}>
-        <h2 className={styles.sectionTitle}>시온 이용 관련</h2>
+        <h2 className={styles.sectionTitle}>이용 안내</h2>
         <div className={styles.menuList}>
+          <button
+            type="button"
+            className={styles.menuRow}
+            onClick={() => onSelectSubPage('install_app')}
+          >
+            <div className={styles.menuRowLeft}>
+              <Smartphone size={19} className={styles.menuIcon} />
+              <span className={styles.menuLabel}>홈 화면에 추가</span>
+            </div>
+            <div className={styles.menuRowRight}>
+              {pwaInstall.isStandalone ? (
+                <span className={styles.doneTag}>설치됨</span>
+              ) : pwaInstall.canPromptNative ? (
+                <span className={styles.readyTag}>바로 설치</span>
+              ) : (
+                <span className={styles.soonTag}>안내</span>
+              )}
+              <ChevronRight size={18} color="var(--text-muted)" />
+            </div>
+          </button>
+
           <button
             type="button"
             className={styles.menuRow}
@@ -532,10 +842,25 @@ export function SettingsView({ activeSubPage, onSelectSubPage }: SettingsViewPro
           >
             <div className={styles.menuRowLeft}>
               <BookOpen size={19} className={styles.menuIcon} />
-              <span className={styles.menuLabel}>시온 이용 · 교회 링크</span>
+              <span className={styles.menuLabel}>교회 링크</span>
             </div>
             <ChevronRight size={18} color="var(--text-muted)" />
           </button>
+
+          {inquiryLink && (
+            <a
+              href={inquiryLink.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.menuRow}
+            >
+              <div className={styles.menuRowLeft}>
+                <MessageCircle size={19} className={styles.menuIcon} />
+                <span className={styles.menuLabel}>{inquiryLink.label}</span>
+              </div>
+              <ChevronRight size={18} color="var(--text-muted)" />
+            </a>
+          )}
 
           <button
             type="button"

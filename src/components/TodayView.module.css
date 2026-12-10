@@ -316,7 +316,7 @@
   color: var(--text-primary);
 }
 
-/* Full-width signature See-on Yellow CTA */
+/* Full-width primary yellow CTA */
 .yellowCtaBtn {
   width: 100%;
   height: 50px;
@@ -375,7 +375,7 @@
   line-height: 1.5;
 }
 
-/* Yellow Gradient Banner matching "시온 공지사항" in ui_example_1.jpg */
+/* Yellow gradient promo banner */
 .promoBanner {
   display: flex;
   align-items: center;

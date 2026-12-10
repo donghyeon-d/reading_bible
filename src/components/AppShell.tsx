@@ -29,6 +29,7 @@ const VALID_SUBPAGES: ReadonlySet<string> = new Set([
   'bible_links',
   'church_links',
   'data',
+  'install_app',
 ]);
 const SLIDE_DURATION_MS = 280;
 
