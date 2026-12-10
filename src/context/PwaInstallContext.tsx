@@ -29,7 +29,9 @@ export interface PwaInstallState {
   platformKind: InstallPlatformKind;
   platformLabel: string;
   isStandalone: boolean;
+  isKakaoInApp: boolean;
   canPromptNative: boolean;
+  openExternalBrowser: () => boolean;
   promptInstall: () => Promise<'accepted' | 'dismissed' | 'unavailable'>;
 }
 
@@ -40,6 +42,7 @@ function detectBasePlatform(): {
   isIos: boolean;
   isAndroid: boolean;
   isInApp: boolean;
+  isKakaoInApp: boolean;
   isSafari: boolean;
 } {
   if (typeof window === 'undefined' || typeof navigator === 'undefined') {
@@ -48,6 +51,7 @@ function detectBasePlatform(): {
       isIos: false,
       isAndroid: false,
       isInApp: false,
+      isKakaoInApp: false,
       isSafari: false,
     };
   }
@@ -62,11 +66,13 @@ function detectBasePlatform(): {
     /iPhone|iPad|iPod/i.test(ua) ||
     (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const isAndroid = /Android/i.test(ua);
-  const isInApp = /KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line|Snapchat|DaumApps/i.test(ua);
+  const isKakaoInApp = /KAKAOTALK/i.test(ua);
+  const isInApp =
+    isKakaoInApp || /NAVER|Instagram|FBAN|FBAV|Line|Snapchat|DaumApps/i.test(ua);
   const isSafari =
     isIos && /Safari/i.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS|DuckDuckGo/i.test(ua) && !isInApp;
 
-  return { isStandalone, isIos, isAndroid, isInApp, isSafari };
+  return { isStandalone, isIos, isAndroid, isInApp, isKakaoInApp, isSafari };
 }
 
 export function PwaInstallProvider({ children }: { children: React.ReactNode }) {
@@ -77,6 +83,7 @@ export function PwaInstallProvider({ children }: { children: React.ReactNode }) 
     isIos: false,
     isAndroid: false,
     isInApp: false,
+    isKakaoInApp: false,
     isSafari: false,
   }));
 
@@ -115,6 +122,25 @@ export function PwaInstallProvider({ children }: { children: React.ReactNode }) 
     }
   }, [deferredPrompt]);
 
+  const openExternalBrowser = useCallback((): boolean => {
+    if (typeof window === 'undefined') return false;
+    const targetUrl = window.location.href;
+
+    if (env.isKakaoInApp) {
+      window.location.href = `kakaotalk://web/openExternal?url=${encodeURIComponent(targetUrl)}`;
+      return true;
+    }
+
+    if (env.isAndroid && env.isInApp) {
+      const scheme = window.location.protocol.replace(':', '') || 'https';
+      const stripped = targetUrl.replace(/^https?:\/\//i, '');
+      window.location.href = `intent://${stripped}#Intent;scheme=${scheme};package=com.android.chrome;end`;
+      return true;
+    }
+
+    return false;
+  }, [env.isAndroid, env.isInApp, env.isKakaoInApp]);
+
   const value = useMemo<PwaInstallState>(() => {
     const isStandalone = env.isStandalone || installedNow;
     const canPromptNative = !isStandalone && deferredPrompt !== null;
@@ -130,10 +156,10 @@ export function PwaInstallProvider({ children }: { children: React.ReactNode }) 
       platformLabel = env.isAndroid ? 'Android · 원터치 설치 지원' : '원터치 앱 설치 지원';
     } else if (env.isInApp && env.isIos) {
       platformKind = 'in_app_ios';
-      platformLabel = 'iPhone 인앱 브라우저';
+      platformLabel = env.isKakaoInApp ? '카카오톡 인앱 (iPhone)' : 'iPhone 인앱 브라우저';
     } else if (env.isInApp && env.isAndroid) {
       platformKind = 'in_app_android';
-      platformLabel = 'Android 인앱 브라우저';
+      platformLabel = env.isKakaoInApp ? '카카오톡 인앱 (Android)' : 'Android 인앱 브라우저';
     } else if (env.isSafari) {
       platformKind = 'ios_safari';
       platformLabel = 'iPhone · Safari';
@@ -149,10 +175,12 @@ export function PwaInstallProvider({ children }: { children: React.ReactNode }) 
       platformKind,
       platformLabel,
       isStandalone,
+      isKakaoInApp: env.isKakaoInApp,
       canPromptNative,
+      openExternalBrowser,
       promptInstall,
     };
-  }, [deferredPrompt, env, installedNow, promptInstall]);
+  }, [deferredPrompt, env, installedNow, openExternalBrowser, promptInstall]);
 
   return <PwaInstallContext.Provider value={value}>{children}</PwaInstallContext.Provider>;
 }

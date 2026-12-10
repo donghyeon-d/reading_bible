@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import { Analytics } from '@vercel/analytics/next';
 import { PwaRegister } from '@/components/PwaRegister';
 import { PwaInstallProvider } from '@/context/PwaInstallContext';
 import { ReadingAppProvider } from '@/context/ReadingAppContext';
@@ -46,6 +47,7 @@ export default function RootLayout({
         <PwaInstallProvider>
           <ReadingAppProvider>{children}</ReadingAppProvider>
         </PwaInstallProvider>
+        <Analytics />
       </body>
     </html>
   );

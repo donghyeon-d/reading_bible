@@ -101,6 +101,13 @@ export function SettingsView({ activeSubPage, onSelectSubPage }: SettingsViewPro
     }
   }
 
+  function handleOpenExternalBrowser() {
+    const opened = pwaInstall.openExternalBrowser();
+    if (!opened) {
+      showToast('우측 메뉴에서 외부 브라우저로 열어주세요.');
+    }
+  }
+
   async function handleTrackSelect(trackId: ReadingTrackId) {
     await updatePreferences({ trackId, onboardingDone: true });
     showToast('읽기 코스를 변경했습니다.');
@@ -404,15 +411,35 @@ export function SettingsView({ activeSubPage, onSelectSubPage }: SettingsViewPro
                 <>
                   <h3 className={styles.installTitle}>Safari에서 열면 홈 화면에 추가할 수 있어요</h3>
                   <p className={styles.installDesc}>
-                    카카오톡·인스타그램 등의 인앱 브라우저에서는 홈 화면 추가가 제한됩니다. 아래
-                    순서대로 Safari로 열어 추가해 주세요.
+                    카카오톡·인스타그램 등의 인앱 브라우저에서는 홈 화면 추가가 제한됩니다. Safari로
+                    열어 홈 화면에 추가해 주세요.
                   </p>
+                  {pwaInstall.isKakaoInApp && (
+                    <button
+                      type="button"
+                      className={styles.installCtaBtn}
+                      onClick={handleOpenExternalBrowser}
+                    >
+                      <ExternalLink size={17} />
+                      <span>Safari로 바로 열기</span>
+                    </button>
+                  )}
                   <ol className={styles.stepList}>
                     <li className={styles.stepItem}>
                       <span className={styles.stepNum}>1</span>
                       <span>
-                        화면 하단(또는 우측 상단) 메뉴(<strong>⋯</strong> / 공유)에서{' '}
-                        <strong>“Safari로 열기”</strong>를 눌러주세요.
+                        {pwaInstall.isKakaoInApp ? (
+                          <>
+                            위 <strong>“Safari로 바로 열기”</strong> 버튼을 누르거나 우측 하단{' '}
+                            <strong>공유/메뉴</strong>에서 <strong>“Safari로 열기”</strong>를
+                            눌러주세요.
+                          </>
+                        ) : (
+                          <>
+                            화면 하단(또는 우측 상단) 메뉴(<strong>⋯</strong> / 공유)에서{' '}
+                            <strong>“Safari로 열기”</strong>를 눌러주세요.
+                          </>
+                        )}
                       </span>
                     </li>
                     <li className={styles.stepItem}>
@@ -431,7 +458,7 @@ export function SettingsView({ activeSubPage, onSelectSubPage }: SettingsViewPro
                   </ol>
                   <button type="button" className={styles.copyUrlBtn} onClick={handleCopyAppUrl}>
                     <Copy size={15} />
-                    <span>현재 주소 복사해서 Safari에 열기</span>
+                    <span>현재 주소 복사하기</span>
                   </button>
                 </>
               )}
@@ -439,25 +466,33 @@ export function SettingsView({ activeSubPage, onSelectSubPage }: SettingsViewPro
               {pwaInstall.platformKind === 'in_app_android' && (
                 <>
                   <h3 className={styles.installTitle}>
-                    Chrome에서 열면 홈 화면에 추가할 수 있어요
+                    Chrome에서 열면 원터치로 추가할 수 있어요
                   </h3>
                   <p className={styles.installDesc}>
-                    카카오톡 등 인앱 브라우저에서는 앱 설치 버튼이 보이지 않습니다. 기본 브라우저로
-                    열어 추가해 주세요.
+                    카카오톡 등 인앱 브라우저에서는 앱 설치 버튼이 막혀 있습니다. 아래 버튼으로
+                    외부 브라우저를 열면 바로 설치할 수 있어요.
                   </p>
+                  <button
+                    type="button"
+                    className={styles.installCtaBtn}
+                    onClick={handleOpenExternalBrowser}
+                  >
+                    <ExternalLink size={17} />
+                    <span>외부 브라우저(Chrome)로 바로 열기</span>
+                  </button>
                   <ol className={styles.stepList}>
                     <li className={styles.stepItem}>
                       <span className={styles.stepNum}>1</span>
                       <span>
-                        우측 상단 <strong>메뉴(⋮)</strong> →{' '}
-                        <strong>“다른 브라우저로 열기”</strong>(Chrome / 삼성 인터넷)를 눌러주세요.
+                        위 버튼을 누르거나 우측 상단 <strong>메뉴(⋮)</strong> →{' '}
+                        <strong>“다른 브라우저로 열기”</strong>를 눌러주세요.
                       </span>
                     </li>
                     <li className={styles.stepItem}>
                       <span className={styles.stepNum}>2</span>
                       <span>
-                        다시 <strong>마이 → 홈 화면에 추가</strong>로 들어와 바로 설치하거나,
-                        브라우저 메뉴에서 <strong>“홈 화면에 추가”</strong>를 눌러주세요.
+                        열린 브라우저에서 <strong>“지금 홈 화면에 추가하기”</strong> 버튼으로
+                        원터치 설치하세요.
                       </span>
                     </li>
                   </ol>
